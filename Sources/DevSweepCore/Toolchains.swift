@@ -79,11 +79,6 @@ public enum Toolchains {
             checks.append(Check(.warn, "Pinned by .nvmrc in \(pinned.prefix(3).map(\.lastPathComponent).joined(separator: ", "))"))
         }
 
-        let running = snapshot.processes.filter { $0.executable.hasPrefix(dir.path + "/") }
-        if !running.isEmpty {
-            checks.append(Check(.block, "In use by \(running.count) running process\(running.count == 1 ? "" : "es")"))
-        }
-
         return CleanupItem(
             id: "\(manager)-node-\(version)",
             name: "Node \(version) (\(manager))",

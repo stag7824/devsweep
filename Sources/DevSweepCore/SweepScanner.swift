@@ -27,7 +27,7 @@ public struct ScanResult: Codable, Sendable {
     }
 }
 
-public final class Scanner: @unchecked Sendable {
+public final class SweepScanner: @unchecked Sendable {
     public let home: URL
     /// Items smaller than this are not worth showing.
     public var minimumSize: Int64 = 1_000_000

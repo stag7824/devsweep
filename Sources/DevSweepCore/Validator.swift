@@ -23,7 +23,9 @@ public enum Validator {
         }
 
         // Command-based items manage their own files (Docker always holds its disk image open).
-        if case .removePaths = item.action {
+        // When a blocking app is already reported, its open files would only repeat that.
+        let appBlocked = checks.contains { $0.message.hasPrefix("Quit ") }
+        if case .removePaths = item.action, !appBlocked {
             if snapshot.openFilesKnown {
                 let open = item.paths.flatMap { snapshot.openFiles(under: $0) }
                 if open.isEmpty {
