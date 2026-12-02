@@ -6,7 +6,7 @@ let package = Package(
     platforms: [.macOS(.v14)],
     products: [
         .executable(name: "DevSweep", targets: ["DevSweep"]),
-        .executable(name: "devsweep", targets: ["DevSweepCLI"]),
+        .executable(name: "devsweep-cli", targets: ["DevSweepCLI"]),
         .library(name: "DevSweepCore", targets: ["DevSweepCore"]),
     ],
     targets: [
