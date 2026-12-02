@@ -1,3 +1,5 @@
+<p align="center"><img src="Resources/AppIcon.png" width="128" alt="DevSweep icon"></p>
+
 # DevSweep
 
 A native macOS app that finds the disk space developer tools quietly use (package caches, AI models, build output, old Node versions, `node_modules` in forgotten projects), checks every item before anything is touched, and cleans only what you pick.
@@ -86,6 +88,8 @@ swift test
 swift run DevSweep --scan              # scan on launch
 swift run DevSweep --snapshot ./shots  # save a PNG of every screen, then quit
 ```
+
+The app icon is drawn in code: `swift scripts/make-icon.swift Resources/AppIcon.icns` regenerates it.
 
 `Sources/DevSweepCore` holds all scanning, validation and cleaning logic and is covered by tests. `Sources/DevSweep` is the SwiftUI app and `Sources/DevSweepCLI` is the command line tool.
 
