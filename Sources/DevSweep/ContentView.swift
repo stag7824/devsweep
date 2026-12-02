@@ -43,6 +43,11 @@ struct ContentView: View {
         }
         .task {
             let args = CommandLine.arguments
+            if let dir = Snapshotter.directory, model.result == nil {
+                try? await Task.sleep(for: .seconds(1))
+                try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+                Snapshotter.save(dir.appendingPathComponent("welcome.png"))
+            }
             if args.contains("--scan") || args.contains("--snapshot"), model.result == nil { model.scan() }
         }
         .onChange(of: model.isScanning) { _, scanning in
@@ -97,16 +102,18 @@ struct WelcomeView: View {
 
     var body: some View {
         VStack(spacing: 18) {
-            Image(systemName: "sparkles.rectangle.stack")
-                .font(.system(size: 54))
-                .foregroundStyle(.tint)
+            Image(nsImage: AppIcon.image)
+                .resizable()
+                .interpolation(.high)
+                .frame(width: 128, height: 128)
+                .shadow(color: .black.opacity(0.2), radius: 8, y: 4)
             Text("Find the space your dev tools are using").font(.title2.weight(.semibold))
             Text("DevSweep looks at package caches, AI models, build output, old toolchains and project folders, checks each one, and only cleans what you pick.")
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: 460)
             VStack(alignment: .leading, spacing: 4) {
-                Text("Projects folders").font(.caption).foregroundStyle(.secondary)
+                Text("Project folders").font(.caption).foregroundStyle(.secondary)
                 if model.roots.isEmpty {
                     Text("None yet — add one in Settings (⌘,)").font(.callout)
                 }
