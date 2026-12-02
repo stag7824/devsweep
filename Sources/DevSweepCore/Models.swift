@@ -137,6 +137,8 @@ public struct CleanupItem: Codable, Sendable, Identifiable, Hashable {
     public var blockingProcesses: [String]
     /// Set by checks that show the data is orphaned (its tool is gone).
     public var orphaned: Bool
+    /// True when the size was filled in by the rule itself and must not be re-measured.
+    public var measured: Bool = false
 
     public init(
         id: String,

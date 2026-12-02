@@ -68,7 +68,7 @@ public enum ProjectScanner {
         "package.json", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lockb", "bun.lock",
         "Cargo.toml", "Cargo.lock", "go.sum", "pom.xml", "build.gradle", "build.gradle.kts",
         "uv.lock", "poetry.lock", "pixi.lock", "Pipfile.lock", "requirements.txt", "pyproject.toml",
-        "Podfile.lock", "pubspec.yaml",
+        "Podfile.lock", "pubspec.yaml", ".nvmrc",
     ]
 
     static let pythonRequirementFiles = ["requirements.txt", "pyproject.toml", "uv.lock", "poetry.lock", "Pipfile.lock", "Pipfile", "setup.py", "environment.yml"]
